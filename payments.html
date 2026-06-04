@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Package Plans & Payment</title>
+
+<style>
+/* UNI-Assist School Theme Palette
+   Background: #0F172A / #111827 / #1E3A8A
+   Primary: #06B6D4 cyan
+   Secondary: #3B82F6 blue
+   Premium: #8B5CF6 purple
+   Scholarship/Success: #FACC15 gold
+   Text: #E2E8F0
+*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:linear-gradient(135deg,#0F172A 0%,#111827 50%,#1E3A8A 100%);
+    min-height:100vh;
+    color:#E2E8F0;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+header{
+    width:100%;
+    padding:18px 40px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#E2E8F0;
+    text-decoration:none;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active{
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    color:#E2E8F0;
+    transform:translateY(-2px);
+}
+
+/* PAGES */
+.page{
+    display:none;
+    min-height:100vh;
+    padding:40px 20px;
+    animation:fadeIn .5s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* HEADER TITLE */
+.header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.header h1{
+    font-size:2.7rem;
+    margin-bottom:10px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.header p{
+    color:#aaa;
+}
+
+/* PACKAGE CONTAINER */
+.packages-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    max-width:1300px;
+    margin:auto;
+}
+
+/* PACKAGE CARD */
+.package-card{
+    width:350px;
+    padding:35px;
+    border-radius:22px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.1);
+    transition:.4s;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
+
+.package-card:hover{
+    transform:translateY(-15px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+.package-card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.1),
+        transparent
+    );
+    transition:.5s;
+}
+
+.package-card:hover::before{
+    left:100%;
+}
+
+.general{
+    border-top:4px solid #06B6D4;
+}
+
+.premium{
+    border-top:4px solid #8B5CF6;
+}
+
+.ultimate{
+    border-top:4px solid #FACC15;
+}
+
+.plan-name{
+    font-size:2rem;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.plan-subtitle{
+    color:#aaa;
+    margin-bottom:20px;
+}
+
+.features-list{
+    list-style:none;
+    margin-bottom:25px;
+}
+
+.features-list li{
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    display:flex;
+    gap:10px;
+    line-height:1.5;
+}
+
+.features-list li::before{
+    content:'✓';
+    color:#06B6D4;
+    font-weight:bold;
+}
+
+.premium .features-list li::before{
+    color:#8B5CF6;
+}
+
+.ultimate .features-list li::before{
+    color:#FACC15;
+}
+
+.price-section{
+    margin-top:20px;
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:20px;
+}
+
+.billing-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:18px;
+}
+
+.billing-option{
+    padding:14px 12px;
+    border-radius:14px;
+    border:2px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.05);
+    color:#E2E8F0;
+    cursor:pointer;
+    transition:.3s;
+    text-align:left;
+}
+
+.billing-option:hover,
+.billing-option.active{
+    border-color:#06B6D4;
+    background:rgba(78,205,196,.12);
+    transform:translateY(-2px);
+}
+
+.premium .billing-option:hover,
+.premium .billing-option.active{
+    border-color:#8B5CF6;
+    background:rgba(139,92,246,.14);
+}
+
+.ultimate .billing-option:hover,
+.ultimate .billing-option.active{
+    border-color:#FACC15;
+    background:rgba(250,204,21,.14);
+}
+
+.billing-option strong{
+    display:block;
+    font-size:1rem;
+    margin-bottom:4px;
+}
+
+.billing-option span{
+    color:#bbb;
+    font-size:.9rem;
+}
+
+.click-hint{
+    margin-top:20px;
+    text-align:center;
+    color:#888;
+    opacity:0;
+    transition:.3s;
+}
+
+.package-card:hover .click-hint{
+    opacity:1;
+}
+
+/* PAYMENT */
+.payment-container{
+    max-width:650px;
+    margin:auto;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.back-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#333;
+    color:#E2E8F0;
+    cursor:pointer;
+    margin:25px 0 0 25px;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#555;
+    transform:translateY(-2px);
+}
+
+.selected-plan-info{
+    padding:20px;
+    border-left:4px solid #06B6D4;
+    background:rgba(6,182,212,.12);
+    border-radius:0 10px 10px 0;
+    margin-bottom:25px;
+}
+
+/* PAYMENT METHODS */
+.payment-methods{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.method-btn{
+    flex:1;
+    min-width:150px;
+    padding:20px;
+    border-radius:15px;
+    border:2px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.05);
+    color:#E2E8F0;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.method-btn:hover,
+.method-btn.active{
+    border-color:#06B6D4;
+    background:rgba(6,182,212,.12);
+}
+
+/* CARD TYPES */
+.card-types{
+    display:none;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.card-types.visible{
+    display:flex;
+}
+
+.card-type-btn{
+    flex:1;
+    padding:15px;
+    border-radius:10px;
+    border:2px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.05);
+    color:#E2E8F0;
+    cursor:pointer;
+}
+
+.card-type-btn.active{
+    border-color:#06B6D4;
+}
+
+/* FORMS */
+.payment-form{
+    display:none;
+}
+
+.payment-form.visible{
+    display:block;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#ccc;
+}
+
+.form-group input{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.05);
+    color:#E2E8F0;
+    font-size:1rem;
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:#06B6D4;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.submit-btn{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    color:#E2E8F0;
+    font-size:1rem;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+}
+
+@media(max-width:768px){
+    header{
+        padding:15px 20px;
+    }
+
+    nav{
+        justify-content:center;
+        gap:10px;
+    }
+
+    nav a{
+        font-size:.9rem;
+        padding:9px 12px;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+    }
+
+    .payment-methods{
+        flex-direction:column;
+    }
+
+    .billing-options{
+        grid-template-columns:1fr;
+    }
+
+    .package-card{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="payments.html" class="active">Packages</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="scholarships.html">Scholarships</a>
+        <a href="pastpapers.html">Past Papers</a>
+        <a href="assessments.html">Assessments</a>
+    </nav>
+</header>
+
+<button class="back-btn" onclick="window.location.href='dashboard.html'">
+    ← Back to Dashboard
+</button>
+
+<div id="packagesPage" class="page active">
+
+    <div class="header">
+        <h1>Explore Our Service Packages</h1>
+        <p>Choose the plan that fits your needs</p>
+    </div>
+
+    <div class="packages-container" id="packagesContainer"></div>
+
+</div>
+
+<div id="paymentPage" class="page">
+
+    <div class="header">
+        <h1>Payment Method</h1>
+        <p>Complete your purchase securely</p>
+    </div>
+
+    <div class="payment-container">
+
+        <button class="back-btn" onclick="goBack()" style="margin:0 0 25px 0;">
+            ← Back
+        </button>
+
+        <div class="selected-plan-info">
+            <h3 id="selectedPlanName"></h3>
+            <p id="selectedPlanPrice"></p>
+        </div>
+
+        <h3 style="margin-bottom:20px;">Select Payment Method</h3>
+
+        <div class="payment-methods">
+
+            <button class="method-btn" onclick="selectPaymentMethod('card', this)">
+                💳 Bank Card
+            </button>
+
+            <button class="method-btn" onclick="selectPaymentMethod('paypal', this)">
+                PayPal
+            </button>
+
+            <button class="method-btn" onclick="selectPaymentMethod('googlepay', this)">
+                Google Pay
+            </button>
+
+        </div>
+
+        <div id="cardTypes" class="card-types">
+
+            <button class="card-type-btn" onclick="selectCardType('visa', this)">
+                VISA
+            </button>
+
+            <button class="card-type-btn" onclick="selectCardType('mastercard', this)">
+                MASTERCARD
+            </button>
+
+        </div>
+
+        <form id="cardForm" class="payment-form" onsubmit="handlePayment(event)">
+
+            <div class="form-group">
+                <label>Cardholder Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Card Number</label>
+                <input id="cardNumber" type="text" maxlength="19" placeholder="1234 5678 9012 3456" required>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Expiry Date</label>
+                    <input id="expiry" type="text" maxlength="5" placeholder="MM/YY" required>
+                </div>
+
+                <div class="form-group">
+                    <label>CVV</label>
+                    <input type="text" maxlength="3" placeholder="123" required>
+                </div>
+
+            </div>
+
+            <button class="submit-btn">Pay Now</button>
+
+        </form>
+
+        <form id="paypalForm" class="payment-form" onsubmit="handlePayment(event)">
+
+            <div class="form-group">
+                <label>PayPal Email</label>
+                <input type="email" required>
+            </div>
+
+            <button class="submit-btn">Pay with PayPal</button>
+
+        </form>
+
+        <form id="googlepayForm" class="payment-form" onsubmit="handlePayment(event)">
+
+            <div class="form-group">
+                <label>Google Email</label>
+                <input type="email" required>
+            </div>
+
+            <button class="submit-btn">Pay with Google Pay</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+const packageData = [
+    {
+        name:"General",
+        subtitle:"Basic access to get started",
+        className:"general",
+        monthlyPrice:"E100/month",
+        yearlyPrice:"E960/year",
+        savings:"Save E240",
+        features:[
+            "ASP Calculator",
+            "Limited Assessment accessibility",
+            "Limited Scholarships",
+            "Past papers after 3-4 weeks"
+        ]
+    },
+    {
+        name:"Premium",
+        subtitle:"Enhanced access for serious users",
+        className:"premium",
+        monthlyPrice:"E250/month",
+        yearlyPrice:"E2,400/year",
+        savings:"Save E600",
+        features:[
+            "ASP Calculator",
+            "Medium Assessment accessibility",
+            "Medium Scholarships",
+            "Past papers after 2 weeks"
+        ]
+    },
+    {
+        name:"Ultimate",
+        subtitle:"Full access to all features",
+        className:"ultimate",
+        monthlyPrice:"E400/month",
+        yearlyPrice:"E3,840/year",
+        savings:"Save E960",
+        features:[
+            "ASP Calculator",
+            "Full Assessment accessibility",
+            "Full Scholarship accessibility",
+            "Past papers after 2 days"
+        ]
+    }
+];
+
+function renderPackages(){
+    let html = "";
+
+    packageData.forEach(pkg => {
+        html += `
+        <div class="package-card ${pkg.className}">
+            <div class="plan-name">${pkg.name} Plan</div>
+            <div class="plan-subtitle">${pkg.subtitle}</div>
+
+            <ul class="features-list">
+                ${pkg.features.map(feature => `<li>${feature}</li>`).join("")}
+            </ul>
+
+            <div class="price-section">
+                <div class="billing-options">
+                    <button class="billing-option" onclick="selectPlan('${pkg.name}', 'monthly')">
+                        <strong>Monthly</strong>
+                        <span>${pkg.monthlyPrice}</span>
+                    </button>
+
+                    <button class="billing-option" onclick="selectPlan('${pkg.name}', 'yearly')">
+                        <strong>Yearly</strong>
+                        <span>${pkg.yearlyPrice} • ${pkg.savings}</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="click-hint">Choose monthly or yearly →</div>
+        </div>
+        `;
+    });
+
+    document.getElementById("packagesContainer").innerHTML = html;
+}
+
+renderPackages();
+
+let currentPlan = "";
+let currentBilling = "";
+let currentPrice = "";
+
+function selectPlan(planName, billingType){
+    currentPlan = planName;
+    currentBilling = billingType;
+
+    const selected = packageData.find(p => p.name === planName);
+
+    currentPrice = billingType === "monthly"
+        ? selected.monthlyPrice
+        : selected.yearlyPrice;
+
+    const billingLabel = billingType === "monthly"
+        ? "Monthly Billing"
+        : "Yearly Billing";
+
+    document.getElementById("selectedPlanName").textContent = planName + " Plan";
+
+    document.getElementById("selectedPlanPrice").textContent =
+        billingLabel + " • " + currentPrice +
+        (billingType === "yearly" ? " • " + selected.savings : "");
+
+    document.getElementById("packagesPage").classList.remove("active");
+    document.getElementById("paymentPage").classList.add("active");
+
+    window.scrollTo(0,0);
+}
+
+function goBack(){
+    document.getElementById("paymentPage").classList.remove("active");
+    document.getElementById("packagesPage").classList.add("active");
+
+    document.querySelectorAll(".payment-form").forEach(form => {
+        form.classList.remove("visible");
+    });
+
+    document.querySelectorAll(".method-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.querySelectorAll(".card-type-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById("cardTypes").classList.remove("visible");
+}
+
+function selectPaymentMethod(method, btn){
+    document.querySelectorAll(".method-btn").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+
+    document.querySelectorAll(".payment-form").forEach(f => {
+        f.classList.remove("visible");
+    });
+
+    document.getElementById("cardTypes").classList.remove("visible");
+
+    if(method === "card"){
+        document.getElementById("cardTypes").classList.add("visible");
+    }
+    else if(method === "paypal"){
+        document.getElementById("paypalForm").classList.add("visible");
+    }
+    else if(method === "googlepay"){
+        document.getElementById("googlepayForm").classList.add("visible");
+    }
+}
+
+function selectCardType(type, btn){
+    document.querySelectorAll(".card-type-btn").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+    document.getElementById("cardForm").classList.add("visible");
+}
+
+function handlePayment(e){
+    e.preventDefault();
+
+    localStorage.setItem("userPlan", currentPlan);
+    localStorage.setItem("billingType", currentBilling);
+    localStorage.setItem("planPrice", currentPrice);
+    localStorage.setItem("subscriptionStatus", "Active");
+
+    alert("Payment successful for " + currentPlan + " Plan (" + currentBilling + ") - " + currentPrice + "!");
+
+    window.location.href = "dashboard.html";
+}
+
+document.getElementById("cardNumber").addEventListener("input", function(e){
+    let value = e.target.value.replace(/\D/g,'');
+    value = value.replace(/(\d{4})(?=\d)/g,'$1 ');
+    e.target.value = value;
+});
+
+document.getElementById("expiry").addEventListener("input", function(e){
+    let value = e.target.value.replace(/\D/g,'');
+
+    if(value.length >= 2){
+        value = value.substring(0,2) + "/" + value.substring(2,4);
+    }
+
+    e.target.value = value;
+});
+</script>
+
+</body>
+</html>

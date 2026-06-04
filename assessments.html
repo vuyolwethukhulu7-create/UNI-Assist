@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessments</title>
+
+<style>
+/* UNI-Assist School Theme Palette
+   Background: #0F172A / #111827 / #1E3A8A
+   Primary: #06B6D4 cyan
+   Secondary: #3B82F6 blue
+   Premium: #8B5CF6 purple
+   Scholarship/Success: #FACC15 gold
+   Text: #E2E8F0
+*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:linear-gradient(135deg,#0F172A,#111827,#1E3A8A);
+    min-height:100vh;
+    color:#E2E8F0;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+header{
+    width:100%;
+    padding:18px 40px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#E2E8F0;
+    text-decoration:none;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active{
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    color:#E2E8F0;
+    transform:translateY(-2px);
+}
+
+.container{
+    padding:30px;
+}
+
+.back-btn{
+    padding:12px 20px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    color:#E2E8F0;
+    border-radius:12px;
+    cursor:pointer;
+    margin-bottom:30px;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#06B6D4;
+    transform:translateY(-2px);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.header h1{
+    font-size:2.5rem;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.header p{
+    color:#bbb;
+    margin-top:8px;
+}
+
+.plan-box{
+    max-width:900px;
+    margin:0 auto 30px;
+    padding:20px;
+    background:rgba(255,255,255,0.06);
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,0.12);
+    text-align:center;
+}
+
+.plan-box p{
+    color:#ccc;
+    margin-top:8px;
+}
+
+.assessments-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.assessment-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:20px;
+    padding:25px;
+    transition:.3s;
+}
+
+.assessment-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.assessment-card.locked{
+    opacity:.45;
+}
+
+.assessment-card h2{
+    margin-bottom:10px;
+}
+
+.assessment-card p{
+    color:#ccc;
+    margin-bottom:20px;
+    line-height:1.5;
+}
+
+.open-btn{
+    display:inline-block;
+    padding:12px 18px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    color:#E2E8F0;
+    border-radius:10px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.open-btn:hover{
+    transform:translateY(-2px);
+}
+
+.locked-btn{
+    display:inline-block;
+    padding:12px 18px;
+    background:#555;
+    color:#ccc;
+    border-radius:10px;
+}
+
+.upgrade-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 20px;
+    background:#FACC15;
+    color:#111;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.upgrade-btn:hover{
+    transform:translateY(-2px);
+}
+
+@media(max-width:768px){
+    header{
+        padding:15px 20px;
+    }
+
+    nav{
+        justify-content:center;
+        gap:10px;
+    }
+
+    nav a{
+        font-size:.9rem;
+        padding:9px 12px;
+    }
+
+    .container{
+        padding:25px 18px;
+    }
+
+    .header h1{
+        font-size:2.2rem;
+    }
+}
+
+
+/* SUBSCRIPTION OVERLAY */
+.subscription-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.82);
+    backdrop-filter:blur(10px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:99999;
+    padding:20px;
+}
+.subscription-card{
+    width:100%;
+    max-width:620px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    text-align:center;
+    box-shadow:0 25px 50px rgba(0,0,0,.45);
+    animation:fadeIn .4s ease;
+}
+.subscription-card h1{
+    font-size:2.2rem;
+    margin-bottom:15px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.subscription-card p{
+    color:#bbb;
+    margin-bottom:28px;
+    line-height:1.5;
+}
+.plans-preview{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:18px;
+    margin-bottom:30px;
+}
+.mini-plan{
+    padding:20px;
+    border-radius:18px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+}
+.mini-plan h3{margin-bottom:10px;}
+.mini-plan span{color:#06B6D4;font-weight:bold;}
+.mini-plan.premium span{color:#8B5CF6;}
+.mini-plan.ultimate span{color:#FACC15;}
+.subscribe-btn{
+    padding:16px 24px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    color:#E2E8F0;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+.subscribe-btn:hover{transform:translateY(-3px);}
+
+</style>
+</head>
+
+<body>
+
+<!-- SUBSCRIPTION LOCK -->
+<div id="subscriptionOverlay" class="subscription-overlay">
+    <div class="subscription-card">
+        <h1>Subscription Required</h1>
+        <p>You need an active UNI-Assist package to access this feature. Choose a package first, then return here.</p>
+
+        <div class="plans-preview">
+            <div class="mini-plan">
+                <h3>General</h3>
+                <span>E100/month</span>
+            </div>
+            <div class="mini-plan premium">
+                <h3>Premium</h3>
+                <span>E250/month</span>
+            </div>
+            <div class="mini-plan ultimate">
+                <h3>Ultimate</h3>
+                <span>E400/month</span>
+            </div>
+        </div>
+
+        <button onclick="goToPackages()" class="subscribe-btn">Subscribe Now</button>
+    </div>
+</div>
+
+
+<header>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="payments.html">Packages</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="scholarships.html">Scholarships</a>
+        <a href="pastpapers.html">Past Papers</a>
+        <a href="assessments.html" class="active">Assessments</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<button class="back-btn" onclick="window.location.href='dashboard.html'">
+    ← Back to Dashboard
+</button>
+
+<div class="header">
+    <h1>Assessments</h1>
+    <p>Access depends on your subscription plan</p>
+</div>
+
+<div class="plan-box">
+    <h2 id="planText">Your Plan: None</h2>
+    <p id="accessText"></p>
+    <a href="payments.html" class="upgrade-btn">Upgrade / Buy Package</a>
+</div>
+
+<div class="assessments-grid" id="assessmentsGrid"></div>
+
+</div>
+
+<script>
+const userPlan = localStorage.getItem("userPlan") || "None";
+
+const assessments = [
+    {
+        name:"SAT",
+        description:"Scholastic Assessment Test resources and practice links.",
+        link:"https://satsuite.collegeboard.org/sat",
+        level:"General"
+    },
+    {
+        name:"ACT",
+        description:"ACT preparation, practice material and exam information.",
+        link:"https://www.act.org/",
+        level:"General"
+    },
+    {
+        name:"IELTS",
+        description:"English language assessment for study and migration.",
+        link:"https://ielts.org/",
+        level:"Premium"
+    },
+    {
+        name:"TOEFL",
+        description:"English language test for international university admission.",
+        link:"https://www.ets.org/toefl.html",
+        level:"Ultimate"
+    }
+];
+
+const planAccess = {
+    "None": [],
+    "General": ["General"],
+    "Premium": ["General","Premium"],
+    "Ultimate": ["General","Premium","Ultimate"]
+};
+
+document.getElementById("planText").textContent = "Your Plan: " + userPlan;
+
+if(userPlan === "None"){
+    document.getElementById("accessText").textContent =
+    "You do not have an active package. Buy a package to access assessments.";
+}
+else{
+    document.getElementById("accessText").textContent =
+    "You can access assessments available for the " + userPlan + " plan.";
+}
+
+function renderAssessments(){
+    let html = "";
+
+    assessments.forEach(item => {
+        const allowed = planAccess[userPlan].includes(item.level);
+
+        html += `
+        <div class="assessment-card ${allowed ? "" : "locked"}">
+            <h2>${item.name}</h2>
+            <p>${item.description}</p>
+            <p><strong>Required Plan:</strong> ${item.level}</p>
+
+            ${
+                allowed
+                ? `<a class="open-btn" href="${item.link}" target="_blank">Open Assessment</a>`
+                : `<span class="locked-btn">Locked</span>`
+            }
+        </div>
+        `;
+    });
+
+    document.getElementById("assessmentsGrid").innerHTML = html;
+}
+
+renderAssessments();
+</script>
+
+
+
+<script>
+
+/* SUBSCRIPTION CHECK - blocks new/unsubscribed users */
+function goToPackages(){
+    window.location.href = "payments.html";
+}
+
+function hasActiveSubscription(){
+    const plan = localStorage.getItem("userPlan") || "None";
+    const status = localStorage.getItem("subscriptionStatus") || "Inactive";
+    return plan !== "None" && status === "Active";
+}
+
+(function checkSubscription(){
+    const overlay = document.getElementById("subscriptionOverlay");
+    if(!overlay) return;
+
+    if(hasActiveSubscription()){
+        overlay.style.display = "none";
+    }else{
+        overlay.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+})();
+</script>
+
+</body>
+</html>

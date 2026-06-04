@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ASP Calculator | UNI-Assist</title>
+
+<style>
+/* UNI-Assist School Theme Palette
+   Background: #0F172A / #111827 / #1E3A8A
+   Primary: #06B6D4 cyan
+   Secondary: #3B82F6 blue
+   Premium: #8B5CF6 purple
+   Scholarship/Success: #FACC15 gold
+   Text: #E2E8F0
+*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:linear-gradient(135deg,#0F172A,#111827,#1E3A8A);
+    min-height:100vh;
+    color:#E2E8F0;
+}
+
+header{
+    width:100%;
+    padding:20px 40px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+nav{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#E2E8F0;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#06B6D4;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:30px;
+    padding:12px 18px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    color:#E2E8F0;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,0.08);
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#06B6D4;
+}
+
+.page-title{
+    font-size:2.7rem;
+    margin-bottom:10px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    color:#bbb;
+    margin-bottom:40px;
+}
+
+.calculator-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:25px;
+    padding:35px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.step-section{
+    display:none;
+}
+
+.step-section.active{
+    display:block;
+    animation:fadeIn .4s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.step-header{
+    margin-bottom:25px;
+}
+
+.step-header h3{
+    font-size:1.6rem;
+    color:#3B82F6;
+}
+
+.results-input{
+    display:grid;
+    gap:18px;
+}
+
+label{
+    color:#ccc;
+    font-weight:500;
+}
+
+select,
+input{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.12);
+    background:rgba(255,255,255,0.07);
+    color:#E2E8F0;
+    font-size:1rem;
+}
+
+select option{
+    color:#111;
+}
+
+input::placeholder{
+    color:#aaa;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#06B6D4;
+    background:rgba(255,255,255,0.1);
+}
+
+#requirementsText{
+    color:#06B6D4;
+    margin-top:5px;
+}
+
+.subject-row{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:15px;
+}
+
+.button-group{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:none;
+    padding:14px 22px;
+    border-radius:12px;
+    cursor:pointer;
+    color:#E2E8F0;
+    font-size:1rem;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+}
+
+.btn-secondary{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+#validationMessage{
+    margin-top:20px;
+    color:#3B82F6;
+    font-weight:bold;
+}
+
+#result h2{
+    margin-bottom:20px;
+    color:#06B6D4;
+}
+
+.uni-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:18px;
+    border-radius:18px;
+    margin-bottom:15px;
+}
+
+.uni-card.best{
+    border-color:#FACC15;
+}
+
+.uni-card h4{
+    font-size:1.2rem;
+    margin-bottom:6px;
+}
+
+.uni-card p{
+    color:#ccc;
+    margin-bottom:8px;
+}
+
+.apply-btn{
+    margin-top:12px;
+    padding:10px 16px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    color:#E2E8F0;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.apply-btn:hover{
+    transform:translateY(-2px);
+}
+
+
+.status-badge{
+    display:inline-block;
+    margin:8px 0;
+    padding:8px 12px;
+    border-radius:999px;
+    font-weight:bold;
+}
+.status-high{
+    background:rgba(34,197,94,.18);
+    color:#86EFAC;
+    border:1px solid rgba(34,197,94,.45);
+}
+.status-meet{
+    background:rgba(59,130,246,.18);
+    color:#93C5FD;
+    border:1px solid rgba(59,130,246,.45);
+}
+.status-no{
+    background:rgba(239,68,68,.18);
+    color:#FCA5A5;
+    border:1px solid rgba(239,68,68,.45);
+}
+.uni-card.ineligible{
+    opacity:.78;
+    border-color:rgba(239,68,68,.45);
+}
+.apply-btn.disabled{
+    background:rgba(255,255,255,.12);
+    cursor:not-allowed;
+    opacity:.65;
+}
+.apply-btn.disabled:hover{
+    transform:none;
+}
+
+@media(max-width:700px){
+    .subject-row{
+        grid-template-columns:1fr;
+    }
+
+    .page-title{
+        font-size:2.2rem;
+    }
+}
+
+
+/* SUBSCRIPTION OVERLAY */
+.subscription-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.82);
+    backdrop-filter:blur(10px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:99999;
+    padding:20px;
+}
+.subscription-card{
+    width:100%;
+    max-width:620px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    text-align:center;
+    box-shadow:0 25px 50px rgba(0,0,0,.45);
+    animation:fadeIn .4s ease;
+}
+.subscription-card h1{
+    font-size:2.2rem;
+    margin-bottom:15px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.subscription-card p{
+    color:#bbb;
+    margin-bottom:28px;
+    line-height:1.5;
+}
+.plans-preview{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:18px;
+    margin-bottom:30px;
+}
+.mini-plan{
+    padding:20px;
+    border-radius:18px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+}
+.mini-plan h3{margin-bottom:10px;}
+.mini-plan span{color:#06B6D4;font-weight:bold;}
+.mini-plan.premium span{color:#8B5CF6;}
+.mini-plan.ultimate span{color:#FACC15;}
+.subscribe-btn{
+    padding:16px 24px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    color:#E2E8F0;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+.subscribe-btn:hover{transform:translateY(-3px);}
+
+</style>
+</head>
+
+<body>
+
+<!-- SUBSCRIPTION LOCK -->
+<div id="subscriptionOverlay" class="subscription-overlay">
+    <div class="subscription-card">
+        <h1>Subscription Required</h1>
+        <p>You need an active UNI-Assist package to access this feature. Choose a package first, then return here.</p>
+
+        <div class="plans-preview">
+            <div class="mini-plan">
+                <h3>General</h3>
+                <span>E100/month</span>
+            </div>
+            <div class="mini-plan premium">
+                <h3>Premium</h3>
+                <span>E250/month</span>
+            </div>
+            <div class="mini-plan ultimate">
+                <h3>Ultimate</h3>
+                <span>E400/month</span>
+            </div>
+        </div>
+
+        <button onclick="goToPackages()" class="subscribe-btn">Subscribe Now</button>
+    </div>
+</div>
+
+
+<header>
+<nav>
+<a href="dashboard.html">Dashboard</a>
+<a href="payments.html">Packages</a>
+<a href="calculator.html">Calculator</a>
+<a href="scholarships.html">Scholarships</a>
+<a href="pastpapers.html">Past Papers</a>
+<a href="assessments.html">Assessments</a>
+</nav>
+</header>
+
+<div class="container">
+
+<a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+
+<h1 class="page-title">ASP Calculator 🧮</h1>
+
+<p class="subtitle">
+Calculate your admission strength and get university recommendations.
+</p>
+
+<div class="calculator-card">
+
+<div id="step1" class="step-section active">
+
+    <div class="step-header">
+        <h3>Step 1: Basic Info</h3>
+    </div>
+
+    <div class="results-input">
+
+        <label>Syllabus</label>
+        <select id="syllabus">
+            <option>IGCSE</option>
+            <option>EGCSE</option>
+            <option>A Levels</option>
+            <option>IB</option>
+        </select>
+
+        <label>Country</label>
+        <select id="country">
+            <option value="usa">USA</option>
+            <option value="canada">Canada</option>
+            <option value="australia">Australia</option>
+            <option value="europe">Europe</option>
+            <option value="taiwan">Taiwan</option>
+            <option value="eswatini">Eswatini</option>
+            <option value="south-africa">South Africa</option>
+        </select>
+
+        <label>Course</label>
+        <select id="course" onchange="showRequirements()">
+            <option>Computer Science</option>
+            <option>Medicine</option>
+            <option>Engineering</option>
+            <option>Business Administration</option>
+            <option>Law</option>
+            <option>Architecture</option>
+            <option>Psychology</option>
+            <option>Economics</option>
+            <option>Data Science</option>
+            <option>Pharmacy</option>
+            <option>Information Technology</option>
+            <option>Accounting</option>
+            <option>Nursing</option>
+            <option>Education</option>
+            <option>Journalism</option>
+            <option>Political Science</option>
+            <option>Graphic Design</option>
+            <option>Marketing</option>
+            <option>Finance</option>
+        </select>
+
+        <p id="requirementsText"></p>
+
+    </div>
+
+    <div class="button-group">
+        <button class="btn btn-primary" onclick="nextStep(1)">Next ➡</button>
+    </div>
+
+</div>
+
+<div id="step2" class="step-section">
+
+    <div class="step-header">
+        <h3>Step 2: Subjects & Grades</h3>
+    </div>
+
+    <div class="results-input">
+
+        <div class="subject-row">
+            <select class="subject-name"></select>
+            <select class="grade"></select>
+        </div>
+
+        <div class="subject-row">
+            <select class="subject-name"></select>
+            <select class="grade"></select>
+        </div>
+
+        <div class="subject-row">
+            <select class="subject-name"></select>
+            <select class="grade"></select>
+        </div>
+
+        <div class="subject-row">
+            <select class="subject-name"></select>
+            <select class="grade"></select>
+        </div>
+
+        <div class="subject-row">
+            <select class="subject-name"></select>
+            <select class="grade"></select>
+        </div>
+
+        <div class="subject-row">
+            <select class="subject-name"></select>
+            <select class="grade"></select>
+        </div>
+
+    </div>
+
+    <div id="validationMessage"></div>
+
+    <div class="button-group">
+        <button class="btn btn-secondary" onclick="prevStep(2)">⬅ Back</button>
+        <button class="btn btn-primary" onclick="nextStepWithValidation()">Calculate ➡</button>
+    </div>
+
+</div>
+
+<div id="step3" class="step-section">
+
+    <div class="step-header">
+        <h3>Results</h3>
+    </div>
+
+    <div id="result"></div>
+
+    <div class="button-group">
+        <button class="btn btn-secondary" onclick="prevStep(3)">⬅ Back</button>
+        <button class="btn btn-primary" onclick="goHome()">🏠 Dashboard</button>
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+function nextStep(n){
+    document.getElementById("step" + n).classList.remove("active");
+    document.getElementById("step" + (n + 1)).classList.add("active");
+
+    if(n === 2){
+        calculate();
+    }
+}
+
+function prevStep(n){
+    document.getElementById("step" + n).classList.remove("active");
+    document.getElementById("step" + (n - 1)).classList.add("active");
+}
+
+window.onload = function(){
+
+    /* SUBJECT DROPDOWNS - includes subjects across IGCSE, EGCSE, A Levels and IB */
+    const subjects = [
+        "Mathematics",
+        "Additional Mathematics",
+        "English",
+        "English Language",
+        "English Literature",
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "Combined Science",
+        "Computer Science",
+        "ICT",
+        "Information Technology",
+        "Accounting",
+        "Business Studies",
+        "Economics",
+        "Geography",
+        "History",
+        "Religious Education",
+        "Agriculture",
+        "Design and Technology",
+        "Art and Design",
+        "Graphic Design",
+        "French",
+        "Portuguese",
+        "Siswati",
+        "Life Skills",
+        "Physical Education",
+        "Environmental Management",
+        "Global Perspectives",
+        "Psychology",
+        "Sociology",
+        "Law",
+        "Political Science",
+        "Further Mathematics",
+        "Statistics",
+        "Computer Studies",
+        "Business Management",
+        "Theory of Knowledge",
+        "Visual Arts",
+        "Music",
+        "Drama",
+        "Film",
+        "Design Technology",
+        "Environmental Systems and Societies"
+    ];
+
+    document.querySelectorAll(".subject-name").forEach((select,index)=>{
+
+        let placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Select Subject " + (index + 1);
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        select.appendChild(placeholder);
+
+        subjects.forEach(subject=>{
+            let option = document.createElement("option");
+            option.value = subject;
+            option.textContent = subject;
+            select.appendChild(option);
+        });
+
+    });
+
+    const grades = ["A*", "A", "B", "C", "D", "E", "F"];
+
+    document.querySelectorAll(".grade").forEach(select=>{
+
+        grades.forEach(g=>{
+            let option = document.createElement("option");
+            option.value = g;
+            option.textContent = g;
+            select.appendChild(option);
+        });
+
+    });
+
+    showRequirements();
+};
+
+function showRequirements(){
+
+    const course = document.getElementById("course").value;
+
+    const map = {
+        "Computer Science":"Required: Math + ICT",
+        "Medicine":"Required: Biology + Chemistry + Math",
+        "Engineering":"Required: Math + Physics",
+        "Business Administration":"Required: Math",
+        "Law":"Required: English",
+        "Architecture":"Required: Math",
+        "Psychology":"Required: Biology + English",
+        "Information Technology":"Required: Math + ICT",
+        "Data Science":"Required: Math",
+        "Accounting":"Required: Math",
+        "Economics":"Required: Math",
+        "Nursing":"Required: Biology",
+        "Pharmacy":"Required: Biology + Chemistry",
+        "Education":"Required: English",
+        "Journalism":"Required: English",
+        "Political Science":"Required: English",
+        "Graphic Design":"Required: ICT",
+        "Marketing":"Required: English",
+        "Finance":"Required: Math"
+    };
+
+    document.getElementById("requirementsText").innerHTML = map[course] || "";
+}
+
+function nextStepWithValidation(){
+
+    const course = document.getElementById("course").value;
+
+    const subjects = document.querySelectorAll(".subject-name");
+
+    let entered = [];
+
+    subjects.forEach(s=>{
+        entered.push(s.value.toLowerCase());
+    });
+
+    const reqs = getRequirements(course);
+
+    const missing = reqs.filter(r =>
+        !entered.some(s => s.includes(r))
+    );
+
+    if(missing.length > 0){
+        document.getElementById("validationMessage").innerHTML =
+        "❌ Missing required subject(s): " + missing.join(", ");
+        return;
+    }
+
+    document.getElementById("validationMessage").innerHTML = "";
+
+    nextStep(2);
+}
+
+function getRequirements(course){
+
+    const data = {
+        "Computer Science":["math","ict"],
+        "Medicine":["biology","chemistry","math"],
+        "Engineering":["math","physics"],
+        "Business Administration":["math"],
+        "Law":["english"],
+        "Architecture":["math"],
+        "Psychology":["biology"],
+        "Data Science":["math"],
+        "Accounting":["math"],
+        "Economics":["math"],
+        "Nursing":["biology"],
+        "Pharmacy":["chemistry","biology"],
+        "Education":["english"],
+        "Journalism":["english"],
+        "Political Science":["english"],
+        "Graphic Design":["ict"],
+        "Marketing":["english"],
+        "Finance":["math"],
+        "Information Technology":["math","ict"]
+    };
+
+    return data[course] || [];
+}
+
+function calculate(){
+
+    const grades = document.querySelectorAll(".grade");
+    const country = document.getElementById("country").value;
+
+    let total = 0;
+
+    const points = {
+        "A*":8,
+        "A":7,
+        "B":6,
+        "C":5,
+        "D":4,
+        "E":3,
+        "F":0
+    };
+
+    grades.forEach(g=>{
+        total += points[g.value];
+    });
+
+    const recs = getRecommendations(country,total);
+
+    let output = `<h2>Total Points: ${total}</h2>`;
+
+    if(recs.length === 0){
+
+        output += `
+        <div class="uni-card">
+            <h4>No strong match found</h4>
+            <p>Try improving your grades or choosing another country.</p>
+        </div>
+        `;
+
+    }else{
+
+        recs.forEach((u,i)=>{
+
+            let best = u.status === "high" ? "best" : "";
+            let disabled = !u.eligible ? "disabled" : "";
+            let applyButton = u.eligible
+                ? `<button class="apply-btn" onclick="applyToUniversity('${u.name}','${u.countryName}',${u.cutoff})">Apply</button>`
+                : `<button class="apply-btn disabled" disabled>Not Eligible</button>`;
+
+            output += `
+            <div class="uni-card ${best} ${disabled ? "ineligible" : ""}">
+                <h4>${u.name}</h4>
+                <span class="status-badge ${u.statusClass}">${u.level}</span>
+                <p><strong>Country:</strong> ${u.countryName}</p>
+                <p><strong>Courses:</strong> ${u.courses}</p>
+                <p><strong>APS Required:</strong> ${u.cutoff}</p>
+                <p><strong>Your Points:</strong> ${total}</p>
+
+                ${applyButton}
+            </div>
+            `;
+        });
+    }
+
+    document.getElementById("result").innerHTML = output;
+}
+
+function getRecommendations(country,points){
+
+    const data = {
+
+        usa:[
+            {name:"MIT",cutoff:44,courses:"Engineering, Computer Science, Data Science"},
+            {name:"Harvard University",cutoff:42,courses:"Law, Medicine, Business, Arts"},
+            {name:"Stanford University",cutoff:42,courses:"Engineering, Business, Medicine, Law"},
+            {name:"Yale University",cutoff:40,courses:"Law, Arts, Political Science"},
+            {name:"Princeton University",cutoff:41,courses:"Economics, Engineering, Public Policy"},
+            {name:"Columbia University",cutoff:39,courses:"Journalism, Business, Law"},
+            {name:"UC Berkeley",cutoff:38,courses:"Computer Science, Engineering, Business"},
+            {name:"University of Michigan",cutoff:36,courses:"Engineering, Medicine, Business"},
+            {name:"New York University",cutoff:35,courses:"Business, Arts, Media"},
+            {name:"Arizona State University",cutoff:30,courses:"Engineering, IT, Education"}
+        ],
+
+        canada:[
+            {name:"University of Toronto",cutoff:38,courses:"Medicine, Engineering, Business"},
+            {name:"University of British Columbia",cutoff:36,courses:"Science, Business, Engineering"},
+            {name:"McGill University",cutoff:36,courses:"Medicine, Law, Arts"},
+            {name:"University of Alberta",cutoff:32,courses:"Engineering, Nursing, Business"},
+            {name:"McMaster University",cutoff:34,courses:"Health Sciences, Engineering"},
+            {name:"University of Waterloo",cutoff:36,courses:"Computer Science, Mathematics"},
+            {name:"Western University",cutoff:32,courses:"Business, Health Sciences"},
+            {name:"University of Calgary",cutoff:31,courses:"Engineering, Medicine"},
+            {name:"York University",cutoff:30,courses:"Business, Law, Education"},
+            {name:"Seneca Polytechnic",cutoff:26,courses:"IT, Business, Design"}
+        ],
+
+        australia:[
+            {name:"University of Melbourne",cutoff:38,courses:"Medicine, Law, Business"},
+            {name:"University of Sydney",cutoff:36,courses:"Health Sciences, Engineering"},
+            {name:"Australian National University",cutoff:36,courses:"Politics, Science, Law"},
+            {name:"UNSW Sydney",cutoff:35,courses:"Engineering, Business, IT"},
+            {name:"Monash University",cutoff:34,courses:"Pharmacy, Medicine, Business"},
+            {name:"University of Queensland",cutoff:33,courses:"Agriculture, Science, Medicine"},
+            {name:"University of Adelaide",cutoff:32,courses:"Engineering, Health, Science"},
+            {name:"RMIT University",cutoff:28,courses:"Design, IT, Engineering"},
+            {name:"Deakin University",cutoff:28,courses:"Education, Health, IT"},
+            {name:"QUT",cutoff:28,courses:"ICT, Business, Engineering"}
+        ],
+
+        europe:[
+            {name:"University of Oxford",cutoff:42,courses:"Law, Medicine, PPE"},
+            {name:"University of Cambridge",cutoff:42,courses:"Medicine, Engineering, Law"},
+            {name:"ETH Zurich",cutoff:38,courses:"Engineering, Computer Science"},
+            {name:"University College London",cutoff:38,courses:"Medicine, Law, Architecture"},
+            {name:"Imperial College London",cutoff:39,courses:"Engineering, Medicine, Computing"},
+            {name:"University of Amsterdam",cutoff:34,courses:"Social Sciences, Business, Law"},
+            {name:"KU Leuven",cutoff:34,courses:"Engineering, Medicine, Science"},
+            {name:"Sorbonne University",cutoff:33,courses:"Humanities, Science, Medicine"},
+            {name:"Technical University of Munich",cutoff:36,courses:"Engineering, Computer Science"},
+            {name:"University of Bologna",cutoff:32,courses:"Law, Medicine, Humanities"}
+        ],
+
+        taiwan:[
+            {name:"National Taiwan University",cutoff:36,courses:"Medicine, Engineering, Business"},
+            {name:"National Cheng Kung University",cutoff:34,courses:"Engineering, Medicine, Science"},
+            {name:"National Tsing Hua University",cutoff:34,courses:"Engineering, Computer Science"},
+            {name:"National Yang Ming Chiao Tung University",cutoff:34,courses:"Medicine, Engineering"},
+            {name:"NTUST",cutoff:32,courses:"Engineering, Design, ICT"},
+            {name:"National Taiwan Normal University",cutoff:30,courses:"Education, Arts, Mandarin"},
+            {name:"Taipei Medical University",cutoff:32,courses:"Medicine, Pharmacy, Nursing"},
+            {name:"Tamkang University",cutoff:28,courses:"Business, Engineering, IT"},
+            {name:"Ming Chuan University",cutoff:26,courses:"Business, Design, Communication"},
+            {name:"Asia University Taiwan",cutoff:26,courses:"Health Sciences, Business, IT"}
+        ],
+
+        eswatini:[
+            {name:"University of Eswatini",cutoff:28,courses:"Education, Agriculture, Health Sciences"},
+            {name:"EMCU",cutoff:32,courses:"Medicine, Nursing, Public Health"},
+            {name:"SANU",cutoff:26,courses:"Business, Education, Theology"},
+            {name:"Limkokwing University Eswatini",cutoff:24,courses:"IT, Design, Business"},
+            {name:"Eswatini College of Technology",cutoff:24,courses:"Engineering, ICT, Construction"},
+            {name:"William Pitcher College",cutoff:24,courses:"Education"},
+            {name:"Ngwane Teachers College",cutoff:23,courses:"Education"},
+            {name:"Good Shepherd College",cutoff:25,courses:"Nursing, Health Sciences"},
+            {name:"Institute of Development Management",cutoff:25,courses:"Management, HR"},
+            {name:"Gwamile VOCTIM",cutoff:22,courses:"Technical Studies, Engineering"}
+        ],
+
+        "south-africa":[
+            {name:"University of Cape Town",cutoff:38,courses:"Medicine, Engineering, Law, Commerce, Science"},
+            {name:"University of the Witwatersrand",cutoff:37,courses:"Medicine, Engineering, Science, Commerce, Law"},
+            {name:"Stellenbosch University",cutoff:36,courses:"Medicine, Engineering, Business, Agriculture, Law"},
+            {name:"University of Pretoria",cutoff:35,courses:"Engineering, Veterinary Science, Law, Business, Medicine"},
+            {name:"University of Johannesburg",cutoff:32,courses:"Engineering, IT, Business, Education, Design"},
+            {name:"University of KwaZulu-Natal",cutoff:32,courses:"Medicine, Agriculture, Law, Engineering, Education"},
+            {name:"University of the Western Cape",cutoff:30,courses:"Law, Dentistry, Education, Arts, Science"},
+            {name:"Rhodes University",cutoff:30,courses:"Journalism, Humanities, Law, Science, Commerce"},
+            {name:"Cape Peninsula University of Technology",cutoff:28,courses:"Engineering, Applied Sciences, Business, Design, ICT"},
+            {name:"Durban University of Technology",cutoff:27,courses:"Technology, Engineering, Health Sciences, Management, Arts"}
+        ]
+    };
+
+    const countryNames = {
+        usa:"USA",
+        canada:"Canada",
+        australia:"Australia",
+        europe:"Europe",
+        taiwan:"Taiwan",
+        eswatini:"Eswatini",
+        "south-africa":"South Africa"
+    };
+
+    return data[country]
+    .map(u=>{
+
+        let level = "";
+        let status = "";
+        let statusClass = "";
+        let eligible = false;
+
+        if(points > u.cutoff){
+            level = "✅ Highly Eligible — your points are above the cutoff";
+            status = "high";
+            statusClass = "status-high";
+            eligible = true;
+        }
+
+        else if(points === u.cutoff){
+            level = "👍 Eligible — your points meet the cutoff";
+            status = "meet";
+            statusClass = "status-meet";
+            eligible = true;
+        }
+
+        else{
+            level = "❌ Ineligible — your points do not meet the cutoff";
+            status = "no";
+            statusClass = "status-no";
+            eligible = false;
+        }
+
+        return{
+            ...u,
+            level,
+            status,
+            statusClass,
+            eligible,
+            countryName:countryNames[country]
+        };
+
+    })
+    .sort((a,b)=>{
+        if(a.eligible !== b.eligible) return a.eligible ? -1 : 1;
+        return a.cutoff - b.cutoff;
+    });
+}
+
+function applyToUniversity(name,country,apsReq){
+
+    let saved = JSON.parse(localStorage.getItem("calculatorApplications")) || [];
+
+    const exists = saved.some(u => u.name === name);
+
+    if(exists){
+        alert(name + " is already added to My Universities.");
+        return;
+    }
+
+    saved.push({
+        name:name,
+        country:country,
+        deadline: country === "South Africa" ? "31 October 2026" : "30 November 2026",
+        status:"In Progress",
+        docsUploaded:0,
+        docsTotal:5,
+        apsReq:apsReq
+    });
+
+    localStorage.setItem("calculatorApplications", JSON.stringify(saved));
+
+    alert(name + " added to My Universities!");
+
+    window.location.href = "dashboard.html";
+}
+
+function goHome(){
+    window.location.href = "dashboard.html";
+}
+</script>
+
+
+
+<script>
+
+/* SUBSCRIPTION CHECK - blocks new/unsubscribed users */
+function goToPackages(){
+    window.location.href = "payments.html";
+}
+
+function hasActiveSubscription(){
+    const plan = localStorage.getItem("userPlan") || "None";
+    const status = localStorage.getItem("subscriptionStatus") || "Inactive";
+    return plan !== "None" && status === "Active";
+}
+
+(function checkSubscription(){
+    const overlay = document.getElementById("subscriptionOverlay");
+    if(!overlay) return;
+
+    if(hasActiveSubscription()){
+        overlay.style.display = "none";
+    }else{
+        overlay.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+})();
+</script>
+
+</body>
+</html>

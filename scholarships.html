@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarships | UNI-Assist</title>
+
+<style>
+/* UNI-Assist School Theme Palette
+   Background: #0F172A / #111827 / #1E3A8A
+   Primary: #06B6D4 cyan
+   Secondary: #3B82F6 blue
+   Premium: #8B5CF6 purple
+   Scholarship/Success: #FACC15 gold
+   Text: #E2E8F0
+*/
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:linear-gradient(135deg,#0F172A,#111827,#1E3A8A);
+    min-height:100vh;
+    color:#E2E8F0;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+header{
+    width:100%;
+    padding:18px 40px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#E2E8F0;
+    text-decoration:none;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active{
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    color:#E2E8F0;
+    transform:translateY(-2px);
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:30px;
+    padding:12px 18px;
+    border-radius:12px;
+    background:rgba(255,255,255,.08);
+    color:#E2E8F0;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,.1);
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#06B6D4;
+    transform:translateY(-2px);
+}
+
+.page-title{
+    font-size:2.7rem;
+    margin-bottom:10px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    color:#bbb;
+    margin-bottom:35px;
+}
+
+.controls{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.control-card,
+.plan-box{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:20px;
+    backdrop-filter:blur(10px);
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    color:#ccc;
+}
+
+select{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.08);
+    color:#E2E8F0;
+}
+
+select option{color:#111}
+
+.plan-box{
+    margin-bottom:30px;
+}
+
+.plan-box p{
+    color:#ccc;
+    margin-top:8px;
+}
+
+.upgrade-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 18px;
+    border-radius:12px;
+    background:#FACC15;
+    color:#111;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.upgrade-btn:hover{
+    transform:translateY(-2px);
+}
+
+.scholarship-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.scholarship-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    padding:25px;
+    backdrop-filter:blur(10px);
+    transition:.3s;
+}
+
+.scholarship-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+
+.scholarship-card.locked{
+    opacity:.45;
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:30px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    font-size:.85rem;
+    margin-bottom:15px;
+}
+
+.region{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    background:rgba(6,182,212,.18);
+    color:#06B6D4;
+    font-size:.85rem;
+    margin-bottom:15px;
+}
+
+.scholarship-card h2{
+    font-size:1.25rem;
+    margin-bottom:12px;
+}
+
+.scholarship-card p{
+    color:#ccc;
+    line-height:1.5;
+    margin-bottom:10px;
+}
+
+.apply-btn,
+.locked-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 18px;
+    border-radius:12px;
+    text-decoration:none;
+}
+
+.apply-btn{
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    color:#E2E8F0;
+    transition:.3s;
+}
+
+.apply-btn:hover{
+    transform:translateY(-2px);
+}
+
+.locked-btn{
+    background:#555;
+    color:#ccc;
+}
+
+@media(max-width:768px){
+    header{
+        padding:15px 20px;
+    }
+
+    nav{
+        justify-content:center;
+        gap:10px;
+    }
+
+    nav a{
+        font-size:.9rem;
+        padding:9px 12px;
+    }
+
+    .page-title{
+        font-size:2.2rem;
+    }
+}
+
+
+/* SUBSCRIPTION OVERLAY */
+.subscription-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.82);
+    backdrop-filter:blur(10px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:99999;
+    padding:20px;
+}
+.subscription-card{
+    width:100%;
+    max-width:620px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    text-align:center;
+    box-shadow:0 25px 50px rgba(0,0,0,.45);
+    animation:fadeIn .4s ease;
+}
+.subscription-card h1{
+    font-size:2.2rem;
+    margin-bottom:15px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.subscription-card p{
+    color:#bbb;
+    margin-bottom:28px;
+    line-height:1.5;
+}
+.plans-preview{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:18px;
+    margin-bottom:30px;
+}
+.mini-plan{
+    padding:20px;
+    border-radius:18px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+}
+.mini-plan h3{margin-bottom:10px;}
+.mini-plan span{color:#06B6D4;font-weight:bold;}
+.mini-plan.premium span{color:#8B5CF6;}
+.mini-plan.ultimate span{color:#FACC15;}
+.subscribe-btn{
+    padding:16px 24px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(45deg,#06B6D4,#3B82F6);
+    color:#E2E8F0;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+.subscribe-btn:hover{transform:translateY(-3px);}
+
+</style>
+</head>
+
+<body>
+
+<!-- SUBSCRIPTION LOCK -->
+<div id="subscriptionOverlay" class="subscription-overlay">
+    <div class="subscription-card">
+        <h1>Subscription Required</h1>
+        <p>You need an active UNI-Assist package to access this feature. Choose a package first, then return here.</p>
+
+        <div class="plans-preview">
+            <div class="mini-plan">
+                <h3>General</h3>
+                <span>E100/month</span>
+            </div>
+            <div class="mini-plan premium">
+                <h3>Premium</h3>
+                <span>E250/month</span>
+            </div>
+            <div class="mini-plan ultimate">
+                <h3>Ultimate</h3>
+                <span>E400/month</span>
+            </div>
+        </div>
+
+        <button onclick="goToPackages()" class="subscribe-btn">Subscribe Now</button>
+    </div>
+</div>
+
+
+<header>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="payments.html">Packages</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="scholarships.html" class="active">Scholarships</a>
+        <a href="pastpapers.html">Past Papers</a>
+        <a href="assessments.html">Assessments</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+
+<h1 class="page-title">Scholarships</h1>
+<p class="subtitle">Local and international scholarships based on your region and subscription plan.</p>
+
+<div class="plan-box">
+    <h2 id="planText">Current Plan: None</h2>
+    <p id="accessText"></p>
+    <a href="payments.html" class="upgrade-btn">Upgrade Package</a>
+</div>
+
+<div class="controls">
+    <div class="control-card">
+        <label>Your Region</label>
+        <select id="regionFilter" onchange="renderScholarships()">
+            <option value="Eswatini">Eswatini</option>
+            <option value="USA">USA</option>
+            <option value="Taiwan">Taiwan</option>
+            <option value="Canada">Canada</option>
+            <option value="Australia">Australia</option>
+            <option value="Europe">Europe</option>
+            <option value="South Africa">South Africa</option>
+        </select>
+    </div>
+
+    <div class="control-card">
+        <label>Student Type</label>
+        <select id="studentType" onchange="renderScholarships()">
+            <option value="Both">Local + International</option>
+            <option value="Local">Local Students</option>
+            <option value="International">International Students</option>
+        </select>
+    </div>
+</div>
+
+<div class="scholarship-grid" id="scholarshipGrid"></div>
+
+</div>
+
+<script>
+const userPlan = localStorage.getItem("userPlan") || "None";
+
+const access = {
+    "None": [],
+    "General": ["Lower"],
+    "Premium": ["Lower","Middle"],
+    "Ultimate": ["Lower","Middle","Top"]
+};
+
+document.getElementById("planText").innerHTML = "Current Plan: " + userPlan;
+
+document.getElementById("accessText").innerHTML =
+userPlan === "None"
+? "No active package. Buy a package to unlock scholarships."
+: userPlan === "General"
+? "General Plan gives lower tier scholarships with limited local and international choices."
+: userPlan === "Premium"
+? "Premium Plan gives lower and middle tier local and international scholarships."
+: "Ultimate Plan gives access to all lower, middle, and top tier scholarships.";
+
+const scholarships = [
+{name:"SACCO Bursary", tier:"Lower", region:"Eswatini", type:"Local", rank:"Lower ranked", amount:"Needs-based support", deadline:"Dec 2025"},
+{name:"Local Community Education Fund", tier:"Lower", region:"Eswatini", type:"Local", rank:"Lower ranked", amount:"Partial tuition", deadline:"Nov 2025"},
+{name:"UNESWA Merit Scholarship", tier:"Middle", region:"Eswatini", type:"Local", rank:"Medium ranked", amount:"Partial funding", deadline:"Oct 2025"},
+{name:"Eswatini Government Bursary", tier:"Middle", region:"Eswatini", type:"Local", rank:"Medium ranked", amount:"Tuition + allowance", deadline:"Nov 2025"},
+{name:"Commonwealth Scholarship", tier:"Top", region:"Eswatini", type:"International", rank:"Top ranked", amount:"Full funding", deadline:"Dec 2025"},
+
+{name:"Community College Grant", tier:"Lower", region:"USA", type:"Local", rank:"Lower ranked", amount:"Partial tuition", deadline:"Jan 2026"},
+{name:"International Student Aid USA", tier:"Lower", region:"USA", type:"International", rank:"Lower ranked", amount:"Partial aid", deadline:"Feb 2026"},
+{name:"University Merit Aid USA", tier:"Middle", region:"USA", type:"Both", rank:"Medium ranked", amount:"Partial to high aid", deadline:"Mar 2026"},
+{name:"Fulbright Scholarship", tier:"Top", region:"USA", type:"International", rank:"Top ranked", amount:"Full funding", deadline:"May 2026"},
+
+{name:"Taiwan University Partial Grant", tier:"Lower", region:"Taiwan", type:"International", rank:"Lower ranked", amount:"Partial tuition", deadline:"Jan 2026"},
+{name:"MOE Taiwan Scholarship", tier:"Middle", region:"Taiwan", type:"International", rank:"Medium ranked", amount:"Tuition + stipend", deadline:"Mar 2026"},
+{name:"Taiwan ICDF Scholarship", tier:"Top", region:"Taiwan", type:"International", rank:"Top ranked", amount:"Full funding", deadline:"Mar 2026"},
+
+{name:"College Entrance Award Canada", tier:"Lower", region:"Canada", type:"Both", rank:"Lower ranked", amount:"Partial tuition", deadline:"Feb 2026"},
+{name:"University Canada Merit Award", tier:"Middle", region:"Canada", type:"Both", rank:"Medium ranked", amount:"Partial funding", deadline:"Mar 2026"},
+{name:"Vanier Canada Graduate Scholarship", tier:"Top", region:"Canada", type:"International", rank:"Top ranked", amount:"High funding", deadline:"Nov 2025"},
+
+{name:"Regional Australia Scholarship", tier:"Lower", region:"Australia", type:"Both", rank:"Lower ranked", amount:"Partial tuition", deadline:"Jan 2026"},
+{name:"Destination Australia Scholarship", tier:"Middle", region:"Australia", type:"Both", rank:"Medium ranked", amount:"Tuition support", deadline:"Feb 2026"},
+{name:"Australia Awards Scholarship", tier:"Top", region:"Australia", type:"International", rank:"Top ranked", amount:"Full funding", deadline:"Apr 2026"},
+
+
+
+{name:"NSFAS Funding", tier:"Lower", region:"South Africa", type:"Local", rank:"Lower ranked", amount:"Tuition support + allowances for qualifying students", deadline:"Jan 2026"},
+{name:"University of Cape Town Entrance Scholarships", tier:"Middle", region:"South Africa", type:"Both", rank:"Medium ranked", amount:"Partial merit-based funding", deadline:"Sep 2026"},
+{name:"Wits University Scholarships", tier:"Middle", region:"South Africa", type:"Both", rank:"Medium ranked", amount:"Merit and needs-based support", deadline:"Sep 2026"},
+{name:"Stellenbosch University Bursaries", tier:"Middle", region:"South Africa", type:"Both", rank:"Medium ranked", amount:"Partial bursary support", deadline:"Oct 2026"},
+{name:"University of Pretoria Bursaries", tier:"Middle", region:"South Africa", type:"Both", rank:"Medium ranked", amount:"Merit and faculty-based funding", deadline:"Oct 2026"},
+{name:"University of Johannesburg Merit Bursary", tier:"Middle", region:"South Africa", type:"Local", rank:"Medium ranked", amount:"Merit-based tuition support", deadline:"Oct 2026"},
+{name:"Mandela Rhodes Scholarship", tier:"Top", region:"South Africa", type:"Both", rank:"Top ranked", amount:"Full/major postgraduate funding", deadline:"Apr 2026"},
+{name:"Mastercard Foundation Scholars Program South Africa", tier:"Top", region:"South Africa", type:"International", rank:"Top ranked", amount:"Full/major funding for selected programmes", deadline:"Varies by university"},
+{name:"Allan Gray Orbis Foundation Fellowship", tier:"Top", region:"South Africa", type:"Local", rank:"Top ranked", amount:"Major funding + entrepreneurship support", deadline:"Apr 2026"},
+{name:"Canon Collins Scholarships", tier:"Top", region:"South Africa", type:"Both", rank:"Top ranked", amount:"Postgraduate funding support", deadline:"Aug 2026"},
+{name:"European University Partial Grant", tier:"Lower", region:"Europe", type:"Both", rank:"Lower ranked", amount:"Partial tuition", deadline:"Jan 2026"},
+{name:"Erasmus+ Scholarship", tier:"Middle", region:"Europe", type:"International", rank:"Medium ranked", amount:"Study support", deadline:"Mar 2026"},
+{name:"DAAD Scholarship", tier:"Top", region:"Europe", type:"International", rank:"Top ranked", amount:"Full/major funding", deadline:"Oct 2025"}
+];
+
+function renderScholarships(){
+    const region = document.getElementById("regionFilter").value;
+    const studentType = document.getElementById("studentType").value;
+
+    let html = "";
+
+    scholarships
+    .filter(s => s.region === region)
+    .filter(s =>
+        studentType === "Both" ||
+        s.type === studentType ||
+        s.type === "Both"
+    )
+    .forEach(s => {
+        const allowed = access[userPlan].includes(s.tier);
+
+        html += `
+        <div class="scholarship-card ${allowed ? "" : "locked"}">
+            <div class="badge">${s.tier} Tier</div>
+            <br>
+            <div class="region">${s.region} • ${s.type}</div>
+
+            <h2>${s.name}</h2>
+
+            <p><strong>Rank:</strong> ${s.rank}</p>
+            <p><strong>Funding:</strong> ${s.amount}</p>
+            <p><strong>Deadline:</strong> ${s.deadline}</p>
+
+            ${
+                allowed
+                ? `<a href="#" class="apply-btn" onclick="alert('Application demo for ${s.name}')">Apply Now</a>`
+                : `<span class="locked-btn">Locked - Upgrade Required</span>`
+            }
+        </div>
+        `;
+    });
+
+    document.getElementById("scholarshipGrid").innerHTML =
+    html || `<p>No scholarships found for this filter.</p>`;
+}
+
+renderScholarships();
+</script>
+
+
+
+<script>
+
+/* SUBSCRIPTION CHECK - blocks new/unsubscribed users */
+function goToPackages(){
+    window.location.href = "payments.html";
+}
+
+function hasActiveSubscription(){
+    const plan = localStorage.getItem("userPlan") || "None";
+    const status = localStorage.getItem("subscriptionStatus") || "Inactive";
+    return plan !== "None" && status === "Active";
+}
+
+(function checkSubscription(){
+    const overlay = document.getElementById("subscriptionOverlay");
+    if(!overlay) return;
+
+    if(hasActiveSubscription()){
+        overlay.style.display = "none";
+    }else{
+        overlay.style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+})();
+</script>
+
+</body>
+</html>
